@@ -1723,7 +1723,7 @@ extern "C" {
         limit_key: *const u8,
         limit_key_len: size_t,
     );
-    pub fn crocksdb_compact_titan_debug_range(
+    pub fn crocksdb_compact_range_for_titan_backfill(
         db: *mut DBInstance,
         cf: *mut DBCFHandle,
         compact_options: *const DBCompactOptions,

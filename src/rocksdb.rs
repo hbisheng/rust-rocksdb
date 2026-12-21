@@ -1513,8 +1513,8 @@ impl DB {
         }
     }
 
-    /// Mark a bounded debug compaction so Titan can apply its manual backfill policy.
-    pub fn compact_titan_debug_range(
+    /// Allow manual backfill for all entries rewritten by this range compaction.
+    pub fn compact_range_for_titan_backfill(
         &self,
         cf: &CFHandle,
         options: &CompactOptions,
@@ -1525,7 +1525,7 @@ impl DB {
             return Err("Titan is disabled".into());
         }
         unsafe {
-            ffi_try!(crocksdb_compact_titan_debug_range(
+            ffi_try!(crocksdb_compact_range_for_titan_backfill(
                 self.inner,
                 cf.inner,
                 options.inner,

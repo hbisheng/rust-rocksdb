@@ -543,7 +543,7 @@ extern C_ROCKSDB_LIBRARY_API void crocksdb_compact_range_cf_opt(
     crocksdb_compactoptions_t* opt, const char* start_key, size_t start_key_len,
     const char* limit_key, size_t limit_key_len);
 
-extern C_ROCKSDB_LIBRARY_API void crocksdb_compact_titan_debug_range(
+extern C_ROCKSDB_LIBRARY_API void crocksdb_compact_range_for_titan_backfill(
     crocksdb_t* db, crocksdb_column_family_handle_t* cf,
     const crocksdb_compactoptions_t* opt, const char* start_key,
     size_t start_key_len, const char* limit_key, size_t limit_key_len,

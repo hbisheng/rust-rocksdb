@@ -1513,13 +1513,13 @@ void crocksdb_compact_range_cf_opt(
       (limit_key ? (b = Slice(limit_key, limit_key_len), &b) : nullptr));
 }
 
-void crocksdb_compact_titan_debug_range(
+void crocksdb_compact_range_for_titan_backfill(
     crocksdb_t* db, crocksdb_column_family_handle_t* cf,
     const crocksdb_compactoptions_t* opt, const char* start_key,
     size_t start_key_len, const char* limit_key, size_t limit_key_len,
     char** errptr) {
   auto options = opt->rep;
-  options.titan_debug_compaction = true;
+  options.titan_manual_backfill = true;
   const Slice begin(start_key, start_key_len), end(limit_key, limit_key_len);
   SaveError(errptr, db->rep->CompactRange(options, cf->rep, &begin, &end));
 }
