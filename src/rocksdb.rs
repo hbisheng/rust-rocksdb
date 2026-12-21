@@ -1513,6 +1513,31 @@ impl DB {
         }
     }
 
+    /// Mark a bounded debug compaction so Titan can apply its manual backfill policy.
+    pub fn compact_titan_debug_range(
+        &self,
+        cf: &CFHandle,
+        options: &CompactOptions,
+        start: &[u8],
+        end: &[u8],
+    ) -> Result<(), String> {
+        if !self.is_titan() {
+            return Err("Titan is disabled".into());
+        }
+        unsafe {
+            ffi_try!(crocksdb_compact_titan_debug_range(
+                self.inner,
+                cf.inner,
+                options.inner,
+                start.as_ptr(),
+                start.len(),
+                end.as_ptr(),
+                end.len()
+            ));
+        }
+        Ok(())
+    }
+
     pub fn check_in_range(
         &self,
         start_key: Option<&[u8]>,
